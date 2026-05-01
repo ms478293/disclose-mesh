@@ -8,9 +8,9 @@ workers_dev = false
 RESEARCHER_DOMAIN = "saviourr.org"
 SITE_NAME = "DISCLOSE-MESH"
 
-# [[r2_buckets]]                  # ENABLE AFTER user activates R2 in dashboard
-# binding = "REPORTS"
-# bucket_name = "disclose-mesh-reports"
+[[r2_buckets]]
+binding = "REPORTS"
+bucket_name = "disclose-mesh-reports"
 
 [[kv_namespaces]]
 binding = "VERIFIED"
