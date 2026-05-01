@@ -44,7 +44,7 @@ ${body}`, { headers: { "content-type": "text/html; charset=utf-8" } });
 }
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
     const p = url.pathname;
 
@@ -89,19 +89,138 @@ Sitemap: https://${env.RESEARCHER_DOMAIN}/sitemap.xml
       });
     }
 
+    // ===== JSON API for the frontend =====
+    // GET /api/r/:token  -> TokenStatus JSON
+    const apiTokMatch = p.match(/^\/api\/r\/([a-f0-9]{32})$/);
+    if (apiTokMatch && req.method === "GET") {
+      const token = apiTokMatch[1];
+      const meta = await env.TARGETS.get(`tok:${token}`, { type: "json" }) as
+        { domain: string; challenge: string } | null;
+      if (!meta) {
+        return new Response(JSON.stringify({ error: "unknown token" }),
+          { status: 404, headers: { "content-type": "application/json" } });
+      }
+      const verified = await env.VERIFIED.get(`v:${token}`, { type: "json" }) as
+        { domain: string; verified_at: string } | null;
+      const released = await env.VERIFIED.get(`released:${token}`, { type: "json" }) as
+        { released_at: string; released_to: string } | null;
+      const state = released ? "released" : verified ? "verified" : "unverified";
+      const body = {
+        token,
+        domain: meta.domain,
+        state,
+        challenge: {
+          recordName: `_disclose-mesh.${meta.domain}`,
+          recordType: "TXT",
+          recordValue: meta.challenge,
+        },
+        verifiedAt: verified?.verified_at,
+        releasedAt: released?.released_at,
+        mxValid: true,
+        prefix: token.slice(0, 8),
+      };
+      return new Response(JSON.stringify(body), {
+        headers: { "content-type": "application/json", "cache-control": "no-store" },
+      });
+    }
+
+    // POST /api/r/:token/verify  -> VerifyResult JSON
+    const apiVerMatch = p.match(/^\/api\/r\/([a-f0-9]{32})\/verify$/);
+    if (apiVerMatch && req.method === "POST") {
+      const token = apiVerMatch[1];
+      const meta = await env.TARGETS.get(`tok:${token}`, { type: "json" }) as
+        { domain: string; challenge: string } | null;
+      if (!meta) {
+        return new Response(JSON.stringify({ ok: false, state: "unverified", message: "unknown token" }),
+          { status: 404, headers: { "content-type": "application/json" } });
+      }
+      const ok = await dnsTxtChallengePresent(meta.domain, meta.challenge);
+      if (ok) {
+        const verifiedAt = new Date().toISOString();
+        await env.VERIFIED.put(`v:${token}`,
+          JSON.stringify({ domain: meta.domain, verified_at: verifiedAt }),
+          { expirationTtl: 86400 * 90 });
+        return new Response(JSON.stringify({
+          ok: true, state: "verified",
+          message: "DNS TXT record verified.",
+          verifiedAt,
+        }), { headers: { "content-type": "application/json" } });
+      }
+      return new Response(JSON.stringify({
+        ok: false, state: "unverified",
+        message: "TXT record not yet visible. DNS may still be propagating.",
+      }), { headers: { "content-type": "application/json" } });
+    }
+
     // In-page contact form (alternative to email routing).
     // POST /api/contact { name, email, domain, token?, message }  -> writes to KV INBOUND
     if (p === "/api/contact" && req.method === "POST") {
       try {
         const body: any = await req.json();
         if (!body || typeof body !== "object") return new Response("bad json", { status: 400 });
-        const { name = "", email = "", domain = "", token = "", message = "" } = body as Record<string, string>;
-        if (!email || !message) return new Response("missing fields", { status: 400 });
-        if (message.length > 8000) return new Response("message too long", { status: 413 });
         const id = `form:${Date.now()}-${crypto.randomUUID()}`;
         const ip = req.headers.get("cf-connecting-ip") || "";
         const ua = req.headers.get("user-agent") || "";
         const country = (req as any).cf?.country || "";
+
+        // Encrypted submission: ciphertext blob + metadata only. Server cannot read message.
+        if (body.encrypted === true && typeof body.ciphertext === "string") {
+          const ct: string = body.ciphertext;
+          if (ct.length < 50 || ct.length > 200000) return new Response("ciphertext size", { status: 413 });
+          if (!ct.includes("BEGIN PGP MESSAGE")) return new Response("not pgp", { status: 400 });
+
+          // Allocate ticket: SVR-YYYY-NNNN
+          const year = new Date().getUTCFullYear();
+          const counterKey = `ticket:counter:${year}`;
+          const prev = parseInt((await env.INBOUND.get(counterKey)) || "0", 10) || 0;
+          const next = prev + 1;
+          await env.INBOUND.put(counterKey, String(next));
+          const ticket = `SVR-${year}-${String(next).padStart(4, "0")}`;
+
+          await env.INBOUND.put(id, JSON.stringify({
+            ticket,
+            received_at: new Date().toISOString(),
+            encrypted: true,
+            recipient_fingerprint: String(body.recipient_fingerprint || "").slice(0, 64),
+            domain_hint: String(body.domain_hint || "").slice(0, 253),
+            ciphertext: ct,
+            ip, ua, country,
+          }), { expirationTtl: 86400 * 365 });
+          // Secondary index: ticket → id for quick lookup
+          await env.INBOUND.put(`ticket:${ticket}`, id, { expirationTtl: 86400 * 365 });
+
+          // Telegram push notification (best-effort, non-blocking on failure)
+          const env2: any = env;
+          if (env2.TELEGRAM_BOT_TOKEN && env2.TELEGRAM_CHAT_ID) {
+            const dom = String(body.domain_hint || "?");
+            const text =
+              `🔔 ${ticket}\n` +
+              `Domain: ${dom}\n` +
+              `Country: ${country || "?"}\n` +
+              `IP: ${ip || "?"}\n\n` +
+              `Decrypt: ./scripts/inbox.sh ${id}\n` +
+              `Reply subject: [${ticket}] Re: your message`;
+            ctx.waitUntil(
+              fetch(`https://api.telegram.org/bot${env2.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({
+                  chat_id: env2.TELEGRAM_CHAT_ID,
+                  text,
+                  disable_web_page_preview: true,
+                }),
+              }).catch(() => {})
+            );
+          }
+
+          return new Response(JSON.stringify({ ok: true, id, ticket, encrypted: true }),
+            { headers: { "content-type": "application/json" } });
+        }
+
+        // Legacy plaintext fallback
+        const { name = "", email = "", domain = "", token = "", message = "" } = body as Record<string, string>;
+        if (!email || !message) return new Response("missing fields", { status: 400 });
+        if (message.length > 8000) return new Response("message too long", { status: 413 });
         await env.INBOUND.put(id, JSON.stringify({
           received_at: new Date().toISOString(),
           name: name.slice(0, 200), email: email.slice(0, 320),

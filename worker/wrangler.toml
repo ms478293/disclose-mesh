@@ -24,12 +24,29 @@ id = "a0476f6ab0b6416a879f1dea0a0d4d84"
 binding = "INBOUND"
 id = "19c4f7647b8a43d4bd1b8e4dbbe222dc"
 
+# Worker handles only backend paths; Pages owns the SPA.
 [[routes]]
-pattern = "saviourr.org/*"
+pattern = "saviourr.org/api/*"
 zone_id = "4f42dfe962e0bc9be595e72aeac632ed"
 
 [[routes]]
-pattern = "www.saviourr.org/*"
+pattern = "saviourr.org/uam-1.json"
+zone_id = "4f42dfe962e0bc9be595e72aeac632ed"
+
+[[routes]]
+pattern = "saviourr.org/.well-known/*"
+zone_id = "4f42dfe962e0bc9be595e72aeac632ed"
+
+[[routes]]
+pattern = "saviourr.org/llms.txt"
+zone_id = "4f42dfe962e0bc9be595e72aeac632ed"
+
+[[routes]]
+pattern = "saviourr.org/securityadvisory.jsonld"
+zone_id = "4f42dfe962e0bc9be595e72aeac632ed"
+
+[[routes]]
+pattern = "saviourr.org/healthz"
 zone_id = "4f42dfe962e0bc9be595e72aeac632ed"
 
 # [triggers]   # ENABLE after workers.dev onboarding
