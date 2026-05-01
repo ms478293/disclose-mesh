@@ -11,7 +11,10 @@ Verified rails (April 2026):
 
 DRY-RUN BY DEFAULT.
 """
-import argparse, json, os, sys
+import argparse
+import json
+import os
+import sys
 from pathlib import Path
 import urllib.request
 

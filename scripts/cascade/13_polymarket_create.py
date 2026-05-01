@@ -9,7 +9,10 @@ Drafts the market parameters; actual on-chain creation requires:
 Polymarket conditional markets get scraped within ~15 min by Bloomberg alt-data
 + Recorded Future + Flashpoint, who alert their corporate-SOC subscribers.
 """
-import argparse, json, os, subprocess, sys
+import argparse
+import json
+import os
+import sys
 from pathlib import Path
 
 def main():

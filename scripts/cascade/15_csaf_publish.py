@@ -4,7 +4,8 @@ Generate a CSAF 2.1 advisory file and append it to the ROLIE feed managed
 by scripts/csaf/build_provider_metadata.py. After publishing, request
 listing on the BSI / CISA aggregators.
 """
-import argparse, json
+import argparse
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 

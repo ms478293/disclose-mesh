@@ -2,7 +2,9 @@
 End-to-end smoke test on dummy data — exercises the full pipeline without
 network or real keys: tokens → manifest → feed → advisory → inbound parse.
 """
-import json, os, subprocess, sys
+import json
+import subprocess
+import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 

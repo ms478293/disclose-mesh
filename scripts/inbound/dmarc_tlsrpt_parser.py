@@ -8,7 +8,13 @@ about mail from the researcher's domain proves the target's monitoring
 infrastructure observed our advisory mailflow. Useful for verification
 that a target was reached even if no human reply came back.
 """
-import argparse, email, gzip, io, json, sys, zipfile
+import argparse
+import email
+import gzip
+import io
+import json
+import sys
+import zipfile
 from email import policy
 from pathlib import Path
 import xml.etree.ElementTree as ET

@@ -6,7 +6,8 @@ serializable as OSV, CSAF 2.1, and OpenVEX. Outputs go to disk for PR/submission
 Usage: per-finding, not per-target. One advisory may affect many domains;
 the published artifact references the per-target index without leaking it.
 """
-import argparse, json
+import argparse
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 

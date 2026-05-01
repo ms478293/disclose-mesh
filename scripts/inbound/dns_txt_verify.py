@@ -3,7 +3,9 @@
 Standalone DNS-TXT challenge verifier. Mirrors the Worker's logic for offline checks.
 Used by the inbound triage workflow before flipping the release flag.
 """
-import argparse, json, sys
+import argparse
+import json
+import sys
 import urllib.request
 
 def has_txt(domain, expected):

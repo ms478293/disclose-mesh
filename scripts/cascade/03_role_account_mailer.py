@@ -6,7 +6,11 @@ Generates passive DMARC rua + TLSRPT rua entries for free.
 
 Uses Resend (preferred) or AWS SES. DRY-RUN BY DEFAULT.
 """
-import argparse, json, os, sys, time
+import argparse
+import json
+import os
+import sys
+import time
 from pathlib import Path
 import urllib.request
 

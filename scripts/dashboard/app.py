@@ -5,7 +5,8 @@ Runs on 127.0.0.1 only; never exposed publicly.
 
 Start: uvicorn app:app --host 127.0.0.1 --port 7787
 """
-import json, os, subprocess
+import json
+import subprocess
 from pathlib import Path
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import HTMLResponse

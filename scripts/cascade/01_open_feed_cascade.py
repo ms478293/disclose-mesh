@@ -14,9 +14,14 @@ Palo Alto, Recorded Future) silently ingest these → 150–200k enterprise SOCs
 DRY-RUN BY DEFAULT. Pass --confirm to actually submit.
 Each per-target row MUST carry researcher's reproducible passive-evidence.
 """
-import argparse, json, os, sys, time
+import argparse
+import json
+import os
+import sys
+import time
 from pathlib import Path
-import urllib.request, urllib.parse
+import urllib.request
+import urllib.parse
 
 VT_API = os.environ.get("VT_API_KEY")
 OTX_API = os.environ.get("OTX_API_KEY")

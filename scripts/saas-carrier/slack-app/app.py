@@ -2,7 +2,10 @@
 DISCLOSE-MESH Slack app — Bolt-Python.
 Run with SLACK_BOT_TOKEN + SLACK_APP_TOKEN.
 """
-import hashlib, json, os, time, urllib.request
+import hashlib
+import json
+import os
+import urllib.request
 from pathlib import Path
 from slack_bolt import App
 from slack_bolt.adapter.socket_mode import SocketModeHandler

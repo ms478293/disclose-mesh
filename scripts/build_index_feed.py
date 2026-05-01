@@ -10,7 +10,9 @@ The feed contains ONLY:
 
 It does NOT contain plaintext target lists, findings, or evidence.
 """
-import argparse, hashlib, json
+import argparse
+import hashlib
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 

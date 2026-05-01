@@ -5,7 +5,8 @@ After you publish provider-metadata.json + the ROLIE feed, request inclusion at:
   - BSI aggregator: https://wid.cert-bund.de/portal/api/securityadvisory/csaf-aggregator
   - CISA listing:  https://www.cisa.gov/csaf
 """
-import argparse, json
+import argparse
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 

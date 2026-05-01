@@ -1,0 +1,1 @@
+This folder contains the built output assets for the worker "disclose-mesh" generated at 2026-05-01T04:30:14.721Z.

@@ -5,7 +5,9 @@ Plaintext finding files NEVER leave the researcher's machine.
 Encrypted blobs go to R2 keyed by token; Worker releases only on DNS-TXT verify.
 Per-finding release stays MANUAL: only after senior contact replies.
 """
-import argparse, json, subprocess
+import argparse
+import json
+import subprocess
 from pathlib import Path
 
 def encrypt_to_pgp(plaintext_bytes: bytes, recipient_fpr: str) -> bytes:

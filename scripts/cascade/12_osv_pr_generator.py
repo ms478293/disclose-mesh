@@ -10,7 +10,8 @@ Generates per-ecosystem PR contents for the OSV ring:
 Prints one prepared PR body + an OSV record per ecosystem applicable to the
 finding. Operator forks each repo and opens the PR.
 """
-import argparse, json
+import argparse
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 

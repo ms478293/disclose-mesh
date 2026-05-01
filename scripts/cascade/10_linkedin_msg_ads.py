@@ -7,7 +7,9 @@ since LinkedIn requires a logged-in advertising account; can't be done headless.
 
 $0.50–1.00 / verified inbox delivery × ~200 = ~$100–200.
 """
-import argparse, csv, json
+import argparse
+import csv
+import json
 from pathlib import Path
 
 CREATIVE = {

@@ -3,7 +3,9 @@
 CAA contactemail / iodef extractor (RFC 8657).
 Owner-published cert-ops contact bypasses the abuse-triage queue.
 """
-import argparse, json, time
+import argparse
+import json
+import time
 from pathlib import Path
 import urllib.request
 

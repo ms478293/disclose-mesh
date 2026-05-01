@@ -9,7 +9,10 @@ Generates a tri-signed receipt artifact for each released token:
 Output: receipts/<token>.receipt.json + receipts/<token>.bundle (cosign)
 Public log: a Rekor v2 entry + commit to public receipts repo.
 """
-import argparse, hashlib, json, os, subprocess
+import argparse
+import hashlib
+import json
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 

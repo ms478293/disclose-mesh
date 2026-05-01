@@ -11,10 +11,13 @@ Output: candidate-release JSONL the operator reviews. Does NOT auto-release.
 
 Reads from mbox or maildir or piped IMAP fetch. Operator decision required.
 """
-import argparse, email, json, re, sys
+import argparse
+import email
+import json
+import re
+import sys
 from email import policy
 from pathlib import Path
-import subprocess
 
 TOKEN_RE = re.compile(r"\b([a-f0-9]{32})\b")
 SENIOR_RE = re.compile(r"(CISO|CSO|CTO|CEO|founder|owner|director\s+of\s+security|head\s+of\s+security|VP[, ]+security|chief)", re.I)

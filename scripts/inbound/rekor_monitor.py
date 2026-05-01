@@ -10,7 +10,9 @@ Useful for:
 
 Polls the public Rekor mirror; logs new matches.
 """
-import argparse, json, time
+import argparse
+import json
+import time
 from pathlib import Path
 import urllib.request
 

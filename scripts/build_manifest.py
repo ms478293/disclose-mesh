@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Build UAM-1 manifest from researcher identity + advisory metadata."""
-import argparse, hashlib, json
+import argparse
+import hashlib
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 

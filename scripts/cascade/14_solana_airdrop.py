@@ -8,7 +8,10 @@ Drafts the metadata + per-recipient mint plan. On-chain execution requires a
 funded SOL wallet + --confirm. Uses Metaplex Bubblegum for compressed NFTs (cNFTs)
 to amortize cost across thousands of recipients.
 """
-import argparse, json, os, sys
+import argparse
+import json
+import os
+import sys
 from pathlib import Path
 
 def main():

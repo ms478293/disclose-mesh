@@ -8,7 +8,8 @@ Economic-pull triad scaffolding.
 Outputs a STAGING file per primitive. Actual submission/airdrop/charge is gated
 behind --confirm AND requires the operator's funded keys.
 """
-import argparse, json
+import argparse
+import json
 from pathlib import Path
 
 POLYMARKET_TEMPLATE = {

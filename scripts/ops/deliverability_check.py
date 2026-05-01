@@ -4,7 +4,9 @@ Pre-flight email-deliverability sanity check.
 Verifies the researcher_domain has SPF, DKIM (selector), DMARC published,
 and TLSRPT/MTA-STS so receivers parse our mail without filtering.
 """
-import argparse, json, subprocess, sys
+import argparse
+import json
+import sys
 import urllib.request
 
 def doh_txt(name):

@@ -7,7 +7,11 @@ OBB auto-emails WHOIS + security.txt + abuse@/admin@/info@ on submission.
 Submission requires reproducible non-intrusive evidence per target.
 DRY-RUN BY DEFAULT.
 """
-import argparse, json, os, sys, time
+import argparse
+import json
+import os
+import sys
+import time
 from pathlib import Path
 import urllib.request
 

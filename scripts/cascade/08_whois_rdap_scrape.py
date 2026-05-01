@@ -6,7 +6,12 @@ where post-GDPR exposure permits; writes JSON dossier the mailer consumes.
 Uses RDAP first (free, public), falls back to WHOIS (port 43). Optional
 SecurityTrails day-pass via SECURITYTRAILS_API_KEY for hidden-historical contacts.
 """
-import argparse, json, os, re, socket, sys, time
+import argparse
+import json
+import os
+import re
+import socket
+import time
 from pathlib import Path
 import urllib.request
 
@@ -47,7 +52,7 @@ def whois_port43(domain):
             buf += d
         s.close()
         return buf.decode("utf-8", "ignore")
-    except Exception as e:
+    except Exception:
         return ""
 
 def emails_from_whois(text):

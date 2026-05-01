@@ -5,7 +5,11 @@ Per-target token = HMAC-SHA256(researcher_secret, target_domain).
 Token revealed only via per-channel probe; site requires DNS-TXT
 ownership proof before releasing PGP-encrypted finding blob.
 """
-import argparse, csv, hmac, hashlib, json, os, sys
+import argparse
+import hmac
+import hashlib
+import json
+import sys
 from pathlib import Path
 
 def token_for(secret: bytes, domain: str) -> str:
