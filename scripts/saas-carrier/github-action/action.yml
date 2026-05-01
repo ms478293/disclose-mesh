@@ -1,0 +1,58 @@
+name: 'DISCLOSE-MESH Advisory Check'
+description: |
+  Pulls the public DISCLOSE-MESH feed and fails the workflow if your repository
+  domain (configured input) is referenced in an active advisory. Use as a
+  pre-deploy gate so engineering teams learn about advisories during CI.
+author: 'DISCLOSE-MESH project'
+branding:
+  icon: 'shield'
+  color: 'red'
+
+inputs:
+  domain:
+    description: 'Apex domain to check (e.g. example.com)'
+    required: true
+  feed-url:
+    description: 'DISCLOSE-MESH feed URL'
+    required: false
+    default: 'https://disclose-mesh.example/feed.v1.json'
+  fail-on-advisory:
+    description: 'Set to true to fail the workflow on hit'
+    required: false
+    default: 'false'
+
+outputs:
+  advisory-found:
+    description: 'true if an advisory references this domain'
+    value: ${{ steps.check.outputs.found }}
+  token-url:
+    description: 'Per-target advisory URL (if found)'
+    value: ${{ steps.check.outputs.token_url }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: check
+      id: check
+      shell: bash
+      run: |
+        set -e
+        FEED='${{ inputs.feed-url }}'
+        DOMAIN='${{ inputs.domain }}'
+        H=$(printf "%s" "$DOMAIN" | shasum -a 256 | awk '{print $1}')
+        BODY=$(curl -fsSL "$FEED")
+        HIT=$(echo "$BODY" | python3 -c '
+import json,sys,os
+j=json.load(sys.stdin); h=os.environ["H"]
+m=[e for e in j["index"] if e["domain_hash"]==h]
+if m:
+    print(m[0]["token_url"])
+' H="$H")
+        if [ -n "$HIT" ]; then
+          echo "found=true" >> "$GITHUB_OUTPUT"
+          echo "token_url=$HIT" >> "$GITHUB_OUTPUT"
+          echo "::warning ::DISCLOSE-MESH advisory found for $DOMAIN: $HIT"
+          if [ "${{ inputs.fail-on-advisory }}" = "true" ]; then exit 1; fi
+        else
+          echo "found=false" >> "$GITHUB_OUTPUT"
+        fi

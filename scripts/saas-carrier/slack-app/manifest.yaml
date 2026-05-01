@@ -1,0 +1,27 @@
+display_information:
+  name: DISCLOSE-MESH Receiver
+  description: Subscribes your workspace to coordinated security advisories from attributed researchers.
+  long_description: |
+    Polls the DISCLOSE-MESH public feed twice daily. If an attributed independent
+    researcher publishes a manifest naming any domain associated with your
+    workspace (configured by admin), this app DMs the workspace admin and posts
+    to a configured channel. The app receives no findings directly; it points
+    the admin to a token URL where (a) DNS-TXT ownership and (b) a senior
+    contact reply gate the actual disclosure release.
+features:
+  bot_user:
+    display_name: DISCLOSE-MESH
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+      - chat:write
+      - im:write
+      - users:read
+      - team:read
+settings:
+  event_subscriptions:
+    bot_events: []
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false

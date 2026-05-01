@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "DISCLOSE-MESH Receiver",
+  "version": "0.1.0",
+  "description": "Notifies you if a coordinated security advisory has been published referencing a domain you operate.",
+  "permissions": ["storage", "alarms", "notifications"],
+  "host_permissions": ["https://*.disclose-mesh.example/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html" },
+  "icons": { "16": "icon-16.png", "48": "icon-48.png", "128": "icon-128.png" }
+}
