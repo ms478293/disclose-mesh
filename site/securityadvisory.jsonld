@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SpecialAnnouncement",
+  "name": "DISCLOSE-MESH coordinated security disclosure",
+  "category": "https://schema.org/SecurityAdvisory",
+  "datePosted": "REPLACE_WITH_ISSUED_AT",
+  "expires": "REPLACE_WITH_ISSUED_AT_PLUS_90D",
+  "announcementLocation": {
+    "@type": "WebSite",
+    "url": "REPLACE_WITH_SITE_BASE",
+    "name": "DISCLOSE-MESH"
+  },
+  "spatialCoverage": {"@type": "Place", "name": "Worldwide"},
+  "publisher": {
+    "@type": "Person",
+    "name": "REPLACE_WITH_RESEARCHER_NAME",
+    "identifier": "REPLACE_WITH_ORCID_URL",
+    "sameAs": ["REPLACE_WITH_GITHUB_URL", "REPLACE_WITH_LINKEDIN_URL"]
+  },
+  "url": "REPLACE_WITH_SITE_BASE/uam-1.json",
+  "potentialAction": {
+    "@type": "ViewAction",
+    "target": "REPLACE_WITH_SITE_BASE/uam-1.json"
+  },
+  "subjectOf": [
+    {"@type": "CreativeWork", "name": "UAM-1 Manifest", "url": "REPLACE_WITH_SITE_BASE/uam-1.json"},
+    {"@type": "CreativeWork", "name": "Sigstore Rekor entry", "url": "REPLACE_WITH_REKOR_URL"},
+    {"@type": "CreativeWork", "name": "Zenodo DOI", "url": "REPLACE_WITH_ZENODO_DOI_URL"}
+  ]
+}

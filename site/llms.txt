@@ -1,0 +1,30 @@
+# DISCLOSE-MESH
+
+Coordinated security disclosure framework operated by an attributed
+independent researcher.
+
+## Public artifacts
+
+- /uam-1.json                           — Unified Advisory Manifest (signed)
+- /.well-known/security.txt             — RFC 9116 contact
+- /.well-known/agent-card.json          — A2A agent card
+- /securityadvisory.jsonld              — schema.org SpecialAnnouncement / SecurityAdvisory
+
+## Findings policy
+
+Per-target findings are released ONLY after:
+  1. Domain ownership proven by DNS-TXT challenge.
+  2. Senior contact (CISO / CTO / owner-of-record) replies from a domain-bound mailbox.
+
+This site lists no organizations and publishes no findings to non-recipients.
+
+## Verifying researcher identity
+
+- Sigstore Fulcio OIDC certificate referenced in /uam-1.json
+- Rekor v2 inclusion proof referenced in /uam-1.json
+- Zenodo DOI bound to ORCID author identity
+- PGP key fingerprint published in /uam-1.json
+
+## Contact
+
+security@REPLACE_WITH_RESEARCHER_DOMAIN

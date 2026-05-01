@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.1",
+  "name": "disclose-mesh-advisory-agent",
+  "description": "Reads coordinated security disclosures published under UAM-1 manifest. Returns advisory pointer for any provided domain that has a token registered.",
+  "version": "1.0.0",
+  "url": "REPLACE_WITH_SITE_BASE/.well-known/agent-card.json",
+  "publisher": {
+    "name": "REPLACE_WITH_RESEARCHER_NAME",
+    "orcid": "REPLACE_WITH_ORCID",
+    "domain": "REPLACE_WITH_RESEARCHER_DOMAIN",
+    "pgp_fingerprint": "REPLACE_WITH_PGP_FPR"
+  },
+  "capabilities": [
+    {
+      "name": "advisory_lookup",
+      "description": "Given a domain, return advisory token URL if registered.",
+      "input_schema": {"type": "object", "required": ["domain"], "properties": {"domain": {"type": "string"}}},
+      "output_schema": {"type": "object", "properties": {"advisory_url": {"type": "string"}, "manifest": {"type": "string"}}}
+    }
+  ],
+  "purpose": "security-disclosure",
+  "trust": {"signed_by": "sigstore-fulcio", "rekor_log_index": "REPLACE_WITH_REKOR_INDEX"}
+}

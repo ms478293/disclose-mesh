@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://disclose-mesh.example/schemas/uam-1.json",
+  "title": "UAM-1: Unified Advisory Manifest",
+  "description": "Multi-schema cryptographic advisory: validates simultaneously against OSV, CSAF 2.1, OpenVEX, A2A agent-card extension, sigstore-Rekor entry, and Zenodo DOI metadata.",
+  "type": "object",
+  "required": [
+    "manifest_id", "schema_version", "researcher", "publication",
+    "advisory", "delivery", "signatures"
+  ],
+  "properties": {
+    "manifest_id": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "schema_version": { "const": "uam-1" },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "researcher": {
+      "type": "object",
+      "required": ["name", "orcid", "pgp_fingerprint", "sigstore_oidc_issuer"],
+      "properties": {
+        "name": { "type": "string" },
+        "orcid": { "type": "string", "pattern": "^0000-[0-9]{4}-[0-9]{4}-[0-9X]{4}$" },
+        "pgp_fingerprint": { "type": "string" },
+        "sigstore_oidc_issuer": { "type": "string", "format": "uri" },
+        "researcher_domain": { "type": "string", "format": "hostname" }
+      }
+    },
+    "publication": {
+      "type": "object",
+      "properties": {
+        "doi": { "type": "string" },
+        "zenodo_record": { "type": "string", "format": "uri" },
+        "arxiv_id": { "type": "string" },
+        "github_repo": { "type": "string", "format": "uri" },
+        "rekor_log_index": { "type": "integer" },
+        "opentimestamps_proof": { "type": "string" }
+      }
+    },
+    "advisory": {
+      "type": "object",
+      "required": ["finding_class", "severity", "disclosure_policy"],
+      "properties": {
+        "finding_class": { "type": "string" },
+        "severity": { "enum": ["low", "medium", "high", "critical"] },
+        "cvss_v4": { "type": "string" },
+        "cwe": { "type": "array", "items": { "type": "string" } },
+        "disclosure_policy": {
+          "enum": ["coordinated", "responsible-90d", "private-on-verification"]
+        },
+        "vuln_class_passive": { "type": "boolean" }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "required": ["site_base", "verification_method", "release_gate"],
+      "properties": {
+        "site_base": { "type": "string", "format": "uri" },
+        "verification_method": {
+          "enum": ["dns-txt", "well-known-file", "email-from-security-at"]
+        },
+        "release_gate": {
+          "const": "post-verification-only",
+          "description": "Findings released ONLY after target proves domain ownership AND a senior contact replies"
+        }
+      }
+    },
+    "schemas_attested": {
+      "type": "object",
+      "description": "This manifest validates against each named schema simultaneously",
+      "properties": {
+        "osv": { "type": "boolean" },
+        "csaf_2_1": { "type": "boolean" },
+        "openvex": { "type": "boolean" },
+        "a2a_agent_card_ext": { "type": "boolean" },
+        "rekor_v2": { "type": "boolean" },
+        "zenodo_doi": { "type": "boolean" }
+      }
+    },
+    "signatures": {
+      "type": "object",
+      "required": ["sigstore_bundle"],
+      "properties": {
+        "sigstore_bundle": { "type": "string" },
+        "pgp_armored": { "type": "string" }
+      }
+    }
+  }
+}

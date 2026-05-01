@@ -1,0 +1,16 @@
+.env
+keys/
+reports/
+manifest/tokens.jsonl
+manifest/whois/
+manifest/caa/
+manifest/cascade.log
+manifest/obb.log
+manifest/mailer.log
+manifest/tier1.log
+manifest/release.log
+manifest/receipts/
+private/
+node_modules/
+.DS_Store
+*.asc

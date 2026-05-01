@@ -1,0 +1,19 @@
+name = "disclose-mesh"
+main = "src/index.ts"
+compatibility_date = "2026-04-01"
+
+[vars]
+RESEARCHER_DOMAIN = "REPLACE.example"
+SITE_NAME = "DISCLOSE-MESH"
+
+[[r2_buckets]]
+binding = "REPORTS"
+bucket_name = "disclose-mesh-reports"
+
+[[kv_namespaces]]
+binding = "VERIFIED"
+id = "REPLACE_WITH_KV_ID"
+
+[[kv_namespaces]]
+binding = "TARGETS"
+id = "REPLACE_WITH_KV_ID_2"
