@@ -54,6 +54,67 @@ export default {
       });
     }
 
+    if (p === "/robots.txt") {
+      return new Response(`User-agent: *
+Allow: /
+Disallow: /r/
+Disallow: /api/
+
+Sitemap: https://${env.RESEARCHER_DOMAIN}/sitemap.xml
+`, { headers: { "content-type": "text/plain" } });
+    }
+
+    if (p === "/sitemap.xml") {
+      const now = new Date().toISOString();
+      return new Response(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://${env.RESEARCHER_DOMAIN}/</loc><lastmod>${now}</lastmod><priority>1.0</priority></url>
+  <url><loc>https://${env.RESEARCHER_DOMAIN}/uam-1.json</loc><lastmod>${now}</lastmod><priority>0.9</priority></url>
+  <url><loc>https://${env.RESEARCHER_DOMAIN}/.well-known/security.txt</loc><lastmod>${now}</lastmod><priority>0.8</priority></url>
+  <url><loc>https://${env.RESEARCHER_DOMAIN}/.well-known/openpgpkey/researcher.asc</loc><lastmod>${now}</lastmod><priority>0.7</priority></url>
+  <url><loc>https://${env.RESEARCHER_DOMAIN}/.well-known/agent-card.json</loc><lastmod>${now}</lastmod><priority>0.5</priority></url>
+</urlset>`, { headers: { "content-type": "application/xml" } });
+    }
+
+    if (p === "/healthz") {
+      const health = {
+        ok: true,
+        ts: new Date().toISOString(),
+        domain: env.RESEARCHER_DOMAIN,
+        kv: { targets: !!env.TARGETS, verified: !!env.VERIFIED, inbound: !!env.INBOUND },
+        r2: !!env.REPORTS,
+      };
+      return new Response(JSON.stringify(health), {
+        headers: { "content-type": "application/json", "cache-control": "no-store" }
+      });
+    }
+
+    // In-page contact form (alternative to email routing).
+    // POST /api/contact { name, email, domain, token?, message }  -> writes to KV INBOUND
+    if (p === "/api/contact" && req.method === "POST") {
+      try {
+        const body: any = await req.json();
+        if (!body || typeof body !== "object") return new Response("bad json", { status: 400 });
+        const { name = "", email = "", domain = "", token = "", message = "" } = body as Record<string, string>;
+        if (!email || !message) return new Response("missing fields", { status: 400 });
+        if (message.length > 8000) return new Response("message too long", { status: 413 });
+        const id = `form:${Date.now()}-${crypto.randomUUID()}`;
+        const ip = req.headers.get("cf-connecting-ip") || "";
+        const ua = req.headers.get("user-agent") || "";
+        const country = (req as any).cf?.country || "";
+        await env.INBOUND.put(id, JSON.stringify({
+          received_at: new Date().toISOString(),
+          name: name.slice(0, 200), email: email.slice(0, 320),
+          domain: domain.slice(0, 253), token: token.slice(0, 64),
+          message, ip, ua, country,
+        }), { expirationTtl: 86400 * 90 });
+        return new Response(JSON.stringify({ ok: true, id }),
+          { headers: { "content-type": "application/json" } });
+      } catch (e: any) {
+        return new Response("error: " + (e?.message || e), { status: 500 });
+      }
+    }
+
     if (p === "/uam-1.json") {
       const obj = await env.TARGETS.get("uam-1.json");
       return new Response(obj || "{}", { headers: { "content-type": "application/json" } });
