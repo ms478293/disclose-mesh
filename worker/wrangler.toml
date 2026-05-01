@@ -1,19 +1,33 @@
 name = "disclose-mesh"
 main = "src/index.ts"
 compatibility_date = "2026-04-01"
+account_id = "a460d4ea1e534ff1290eebe22a204d6c"
+workers_dev = false
 
 [vars]
-RESEARCHER_DOMAIN = "REPLACE.example"
+RESEARCHER_DOMAIN = "saviourr.org"
 SITE_NAME = "DISCLOSE-MESH"
 
-[[r2_buckets]]
-binding = "REPORTS"
-bucket_name = "disclose-mesh-reports"
+# [[r2_buckets]]                  # ENABLE AFTER user activates R2 in dashboard
+# binding = "REPORTS"
+# bucket_name = "disclose-mesh-reports"
 
 [[kv_namespaces]]
 binding = "VERIFIED"
-id = "REPLACE_WITH_KV_ID"
+id = "227ff1a8514c4702ab5aeb52dabad740"
 
 [[kv_namespaces]]
 binding = "TARGETS"
-id = "REPLACE_WITH_KV_ID_2"
+id = "a0476f6ab0b6416a879f1dea0a0d4d84"
+
+[[kv_namespaces]]
+binding = "INBOUND"
+id = "19c4f7647b8a43d4bd1b8e4dbbe222dc"
+
+[[routes]]
+pattern = "saviourr.org/*"
+zone_id = "4f42dfe962e0bc9be595e72aeac632ed"
+
+[[routes]]
+pattern = "www.saviourr.org/*"
+zone_id = "4f42dfe962e0bc9be595e72aeac632ed"

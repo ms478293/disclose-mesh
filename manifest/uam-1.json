@@ -1,0 +1,36 @@
+{
+  "schema_version": "uam-1",
+  "issued_at": "2026-05-01T04:48:51.685717+00:00",
+  "researcher": {
+    "name": "DISCLOSE-MESH Operator",
+    "orcid": "0000-0000-0000-0000",
+    "pgp_fingerprint": "E99E899CCBE3B8EE37631D3354DE70513B5ADA07",
+    "sigstore_oidc_issuer": "https://github.com/login/oauth",
+    "researcher_domain": "saviourr.org"
+  },
+  "publication": {},
+  "advisory": {
+    "finding_class": "site-config",
+    "severity": "high",
+    "disclosure_policy": "private-on-verification",
+    "vuln_class_passive": true
+  },
+  "delivery": {
+    "site_base": "https://saviourr.org",
+    "verification_method": "dns-txt",
+    "release_gate": "post-verification-only"
+  },
+  "schemas_attested": {
+    "osv": true,
+    "csaf_2_1": true,
+    "openvex": true,
+    "a2a_agent_card_ext": true,
+    "rekor_v2": true,
+    "zenodo_doi": true
+  },
+  "signatures": {
+    "sigstore_bundle": "",
+    "pgp_armored": ""
+  },
+  "manifest_id": "sha256:57ae04375c9a1e2b6731ae2b461d689218b5e08762a1a8583983f9f9963cce0d"
+}

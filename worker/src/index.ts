@@ -8,7 +8,7 @@
 //   GET  /uam-1.json              -> public manifest
 
 export interface Env {
-  REPORTS: R2Bucket;
+  REPORTS?: R2Bucket;          // optional until R2 enabled in dashboard
   VERIFIED: KVNamespace;
   TARGETS: KVNamespace;
   RESEARCHER_DOMAIN: string;
@@ -56,6 +56,22 @@ export default {
       return new Response(obj || "{}", { headers: { "content-type": "application/json" } });
     }
 
+    // Static well-known assets stored in KV under their path
+    const wellKnown: Record<string, string> = {
+      "/.well-known/agent-card.json": "application/json",
+      "/llms.txt": "text/plain; charset=utf-8",
+      "/securityadvisory.jsonld": "application/ld+json",
+      "/.well-known/openpgpkey/researcher.asc": "application/pgp-keys",
+      "/.well-known/csaf/provider-metadata.json": "application/json",
+      "/.well-known/csaf/feeds/all.json": "application/json",
+      "/.well-known/mta-sts.txt": "text/plain"
+    };
+    if (p in wellKnown) {
+      const obj = await env.TARGETS.get("asset:" + p);
+      if (obj) return new Response(obj, { headers: { "content-type": wellKnown[p] } });
+      return new Response("not configured", { status: 404 });
+    }
+
     if (p === "/" || p === "/index") {
       return html(`<h1>${env.SITE_NAME}</h1>
 <p>If you arrived here via a per-domain advisory token, append <code>/r/&lt;your-token&gt;</code>.</p>
@@ -98,11 +114,13 @@ export default {
       }
 
       if (sub === "/blob") {
-        // Hard gate. Auto-fetch is disabled by policy.
-        // Researcher manually flips a per-token release flag after senior contact replies.
+        // Hard gate. Auto-fetch disabled by policy.
         const released = await env.VERIFIED.get(`released:${token}`);
         if (!released) {
           return new Response("Findings not yet released. Senior contact must initiate via security@.", { status: 403 });
+        }
+        if (!env.REPORTS) {
+          return new Response("Storage backend not yet configured.", { status: 503 });
         }
         const obj = await env.REPORTS.get(`${token}.asc`);
         if (!obj) return new Response("not found", { status: 404 });
