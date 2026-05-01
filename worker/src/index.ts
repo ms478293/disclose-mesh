@@ -1,4 +1,6 @@
 // DISCLOSE-MESH Cloudflare Worker.
+import { LANDING_HTML } from "./landing";
+import { scheduled as cronScheduled } from "./cron";
 // Routes:
 //   GET  /                       -> public landing
 //   GET  /r/:token                -> verification challenge page
@@ -8,9 +10,10 @@
 //   GET  /uam-1.json              -> public manifest
 
 export interface Env {
-  REPORTS?: R2Bucket;          // optional until R2 enabled in dashboard
+  REPORTS?: R2Bucket;
   VERIFIED: KVNamespace;
   TARGETS: KVNamespace;
+  INBOUND: KVNamespace;
   RESEARCHER_DOMAIN: string;
   SITE_NAME: string;
 }
@@ -73,10 +76,19 @@ export default {
     }
 
     if (p === "/" || p === "/index") {
-      return html(`<h1>${env.SITE_NAME}</h1>
-<p>If you arrived here via a per-domain advisory token, append <code>/r/&lt;your-token&gt;</code>.</p>
-<p>This site lists no companies and publishes no findings. Findings are released only after domain-ownership verification AND a senior contact at the affected organization initiates contact.</p>
-<p>See <a href="/.well-known/security.txt">/.well-known/security.txt</a> and <a href="/uam-1.json">/uam-1.json</a>.</p>`);
+      // Pull current manifest data to render dynamically
+      const manifestRaw = await env.TARGETS.get("uam-1.json");
+      let manifestId = "(uninitialized)", pgpFpr = "(uninitialized)", issuedAt = "";
+      try {
+        const m = JSON.parse(manifestRaw || "{}");
+        manifestId = m.manifest_id || manifestId;
+        pgpFpr = m.researcher?.pgp_fingerprint || pgpFpr;
+        issuedAt = m.issued_at || "";
+      } catch {}
+      return new Response(
+        LANDING_HTML(env.RESEARCHER_DOMAIN, manifestId, pgpFpr, issuedAt),
+        { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } }
+      );
     }
 
     const m = p.match(/^\/r\/([a-f0-9]{32})(\/verify|\/blob)?$/);
@@ -134,5 +146,8 @@ export default {
     }
 
     return new Response("not found", { status: 404 });
+  },
+  async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext) {
+    return cronScheduled(event, env, ctx);
   }
 };

@@ -31,3 +31,8 @@ zone_id = "4f42dfe962e0bc9be595e72aeac632ed"
 [[routes]]
 pattern = "www.saviourr.org/*"
 zone_id = "4f42dfe962e0bc9be595e72aeac632ed"
+
+# [triggers]   # ENABLE after workers.dev onboarding
+# crons = ["0 7 * * *"]
+
+# Email Worker — separate script for inbound triage
