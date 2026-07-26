@@ -1,0 +1,44 @@
+{
+  "feed": {
+    "id": "https://saviourr.org/.well-known/csaf/feeds/all.json",
+    "title": "DISCLOSE-MESH ROLIE feed",
+    "link": [
+      {
+        "rel": "self",
+        "href": "https://saviourr.org/.well-known/csaf/feeds/all.json"
+      }
+    ],
+    "category": [
+      {
+        "scheme": "urn:ietf:params:rolie:category:information-type",
+        "term": "csaf"
+      }
+    ],
+    "updated": "2026-05-01T07:54:54Z",
+    "entry": [
+      {
+        "id": "https://saviourr.org/.well-known/csaf/advisories/MSK-2026-0002.json",
+        "title": "Missing X-Frame-Options header",
+        "published": "2026-05-01T00:00:00Z",
+        "updated": "2026-05-01T07:54:34Z",
+        "link": [
+          {
+            "rel": "self",
+            "href": "https://saviourr.org/.well-known/csaf/advisories/MSK-2026-0002.json"
+          }
+        ],
+        "summary": {
+          "content": "Missing X-Frame-Options header"
+        },
+        "content": {
+          "type": "application/json",
+          "src": "https://saviourr.org/.well-known/csaf/advisories/MSK-2026-0002.json"
+        },
+        "format": {
+          "schema": "https://docs.oasis-open.org/csaf/csaf/v2.1/csaf-v2.1.json",
+          "version": "2.1"
+        }
+      }
+    ]
+  }
+}

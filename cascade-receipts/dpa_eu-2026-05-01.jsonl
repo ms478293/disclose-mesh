@@ -1,0 +1,9 @@
+{"ts": "2026-05-01T07:40:21Z", "target": "acme.example.com", "channel": "dpa_eu", "recipient": "-", "payload_hash": "44136fa355b3678a", "status": "skipped_not_eu", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "banque.fr", "channel": "dpa_eu", "recipient": "plaintes@cnil.fr", "payload_hash": "c76f51afdbd62645", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "openbankingco.uk", "channel": "dpa_eu", "recipient": "casework@ico.org.uk", "payload_hash": "8e95844eb59efbdf", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "agencia.es", "channel": "dpa_eu", "recipient": "internacional@aepd.es", "payload_hash": "f87278171b7369e3", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "shop.us", "channel": "dpa_eu", "recipient": "-", "payload_hash": "44136fa355b3678a", "status": "skipped_not_eu", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:47Z", "target": "banque.fr", "channel": "dpa_eu", "recipient": "plaintes@cnil.fr", "payload_hash": "c76f51afdbd62645", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:47Z", "target": "openbankingco.uk", "channel": "dpa_eu", "recipient": "casework@ico.org.uk", "payload_hash": "8e95844eb59efbdf", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:47Z", "target": "agencia.es", "channel": "dpa_eu", "recipient": "internacional@aepd.es", "payload_hash": "f87278171b7369e3", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:56:42Z", "target": "europa.eu", "channel": "dpa_eu", "recipient": "edps@edps.europa.eu", "payload_hash": "cd2639882a73ba2a", "status": "payload_ready_for_mta", "mode": "dry_run"}

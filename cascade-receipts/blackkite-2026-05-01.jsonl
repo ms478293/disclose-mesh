@@ -1,0 +1,10 @@
+{"ts": "2026-05-01T07:40:21Z", "target": "acme.example.com", "channel": "blackkite", "recipient": "security@blackkite.com", "payload_hash": "f6a3d64d7c984142", "status": "payload_ready_operator_manual", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "banque.fr", "channel": "blackkite", "recipient": "security@blackkite.com", "payload_hash": "83475b96d9c8c603", "status": "payload_ready_operator_manual", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "openbankingco.uk", "channel": "blackkite", "recipient": "security@blackkite.com", "payload_hash": "e433945de655cf2c", "status": "payload_ready_operator_manual", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "agencia.es", "channel": "blackkite", "recipient": "security@blackkite.com", "payload_hash": "f95d014c3307de4d", "status": "payload_ready_operator_manual", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "shop.us", "channel": "blackkite", "recipient": "security@blackkite.com", "payload_hash": "7c220d7fad214c46", "status": "payload_ready_operator_manual", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:10Z", "target": "example.com", "channel": "blackkite", "recipient": "security@blackkite.com", "payload_hash": "67fef0d7cbc1817b", "status": "payload_ready_operator_manual", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:11Z", "target": "europa.eu", "channel": "blackkite", "recipient": "security@blackkite.com", "payload_hash": "15896f8a49449e76", "status": "payload_ready_operator_manual", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:12Z", "target": "california.gov", "channel": "blackkite", "recipient": "security@blackkite.com", "payload_hash": "2453733cf3d1f5fb", "status": "payload_ready_operator_manual", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:13Z", "target": "archive.org", "channel": "blackkite", "recipient": "security@blackkite.com", "payload_hash": "e63ecbabc0b24e67", "status": "payload_ready_operator_manual", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:14Z", "target": "ietf.org", "channel": "blackkite", "recipient": "security@blackkite.com", "payload_hash": "5cbdf8d3653c68a1", "status": "payload_ready_operator_manual", "mode": "dry_run"}

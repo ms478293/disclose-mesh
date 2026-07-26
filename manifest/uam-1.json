@@ -32,5 +32,6 @@
     "sigstore_bundle": "",
     "pgp_armored": ""
   },
-  "manifest_id": "sha256:57ae04375c9a1e2b6731ae2b461d689218b5e08762a1a8583983f9f9963cce0d"
+  "manifest_id": "sha256:adbefe035eb6abe8066fb58853d53852fa678eaf0327ac7e111696d389b571a4",
+  "updated_at": "2026-05-01T07:58:24.104724+00:00"
 }

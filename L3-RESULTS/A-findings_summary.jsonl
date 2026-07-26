@@ -1,0 +1,3 @@
+{"domain":"example.com","findings":5,"max_severity":"low","observed_at":"2026-05-01T08:02:03Z"}
+{"domain":"neverssl.com","findings":6,"max_severity":"med","observed_at":"2026-05-01T08:02:55Z"}
+{"domain":"httpbin.org","findings":4,"max_severity":"low","observed_at":"2026-05-01T08:03:18Z"}

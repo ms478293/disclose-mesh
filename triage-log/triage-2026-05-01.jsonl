@@ -1,0 +1,2 @@
+{"ts": "2026-05-01T18:14:06.872506+00:00", "thread_id": "19de4bf356728e50", "sender": "jane.doe@example.com", "subject": "Re: Coordinated Vulnerability Disclosure \u2014 saviourr.org [SIMULATED-PSIRT]", "category": "other", "reason": "no rule matched"}
+{"ts": "2026-05-01T18:14:43.783493+00:00", "thread_id": "19de4bf356728e50", "sender": "jane.doe@example.com", "subject": "Re: Coordinated Vulnerability Disclosure \u2014 saviourr.org [SIMULATED-PSIRT]", "category": "psirt_ack", "reason": "strong PSIRT ack language"}

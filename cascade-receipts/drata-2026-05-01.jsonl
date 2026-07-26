@@ -1,0 +1,10 @@
+{"ts": "2026-05-01T07:40:21Z", "target": "acme.example.com", "channel": "drata", "recipient": "trust@drata.com", "payload_hash": "ab881abb4a7f664e", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "banque.fr", "channel": "drata", "recipient": "trust@drata.com", "payload_hash": "eeb24de37e2fe4cf", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "openbankingco.uk", "channel": "drata", "recipient": "trust@drata.com", "payload_hash": "43bf0247ec014940", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "agencia.es", "channel": "drata", "recipient": "trust@drata.com", "payload_hash": "02cabe25ba42d5db", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "shop.us", "channel": "drata", "recipient": "trust@drata.com", "payload_hash": "9b972b606a884175", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:20Z", "target": "example.com", "channel": "drata", "recipient": "trust@drata.com", "payload_hash": "7fec41cceb848c8b", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:21Z", "target": "europa.eu", "channel": "drata", "recipient": "trust@drata.com", "payload_hash": "cc56c6a69dc7a9e9", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:22Z", "target": "california.gov", "channel": "drata", "recipient": "trust@drata.com", "payload_hash": "e28cadb892d523e3", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:23Z", "target": "archive.org", "channel": "drata", "recipient": "trust@drata.com", "payload_hash": "cb54162ec1445905", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:24Z", "target": "ietf.org", "channel": "drata", "recipient": "trust@drata.com", "payload_hash": "420008489c81f7c9", "status": "payload_ready_for_mta", "mode": "dry_run"}

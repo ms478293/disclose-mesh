@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.4.0",
+  "id": "MSK-2026-0001",
+  "modified": "2026-05-01T07:37:25Z",
+  "published": "2026-05-01T00:00:00Z",
+  "withdrawn": null,
+  "aliases": [],
+  "summary": "Reflected XSS in /search query parameter on example.com",
+  "details": "The search endpoint at https://example.com/search reflects the unescaped 'q' parameter into the HTML response body, allowing arbitrary script execution in the victim's browser context.",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Web",
+        "name": "example.com"
+      },
+      "ranges": [
+        {
+          "type": "GIT",
+          "events": [
+            {
+              "introduced": "0"
+            }
+          ]
+        }
+      ],
+      "database_specific": {
+        "source": "https://saviourr.org/advisories/MSK-2026-0001"
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://saviourr.org/advisories/MSK-2026-0001"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://saviourr.org/r/0123456789abcdef0123456789abcdef"
+    }
+  ],
+  "database_specific": {
+    "cwe_ids": [
+      "CWE-79"
+    ],
+    "severity": "HIGH",
+    "github_reviewed": false,
+    "nvd_published_at": null,
+    "publisher": "MSK Security Research",
+    "publisher_url": "https://saviourr.org"
+  }
+}

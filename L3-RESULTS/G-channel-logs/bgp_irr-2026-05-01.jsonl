@@ -1,0 +1,3 @@
+{"ts": "2026-05-01T07:56:59Z", "target": "example.com", "channel": "peeringdb_noc", "recipient": "noc@as13335.net", "payload_hash": "d0aa8af30c01b2d5", "status": "payload_ready_for_mta", "mode": "dry_run", "fanout_size": 3}
+{"ts": "2026-05-01T07:56:59Z", "target": "example.com", "channel": "dns_soa_rname", "recipient": "dns@cloudflare.com", "payload_hash": "3d93ce321cd7de1e", "status": "payload_ready_for_mta", "mode": "dry_run", "fanout_size": 3}
+{"ts": "2026-05-01T07:56:59Z", "target": "example.com", "channel": "ptr_dns_ede", "recipient": "hostmaster@example.com", "payload_hash": "b44f0c409551e6e4", "status": "payload_ready_for_mta", "mode": "dry_run", "fanout_size": 3}

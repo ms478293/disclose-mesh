@@ -1,0 +1,10 @@
+{"ts": "2026-05-01T07:40:21Z", "target": "acme.example.com", "channel": "cowbell", "recipient": "security@cowbellcyber.com", "payload_hash": "8856c76e59e2f063", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "banque.fr", "channel": "cowbell", "recipient": "security@cowbellcyber.com", "payload_hash": "6479445792d2ee91", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "openbankingco.uk", "channel": "cowbell", "recipient": "security@cowbellcyber.com", "payload_hash": "4fed5f6faaee2891", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "agencia.es", "channel": "cowbell", "recipient": "security@cowbellcyber.com", "payload_hash": "fcc424cbc987ae84", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "shop.us", "channel": "cowbell", "recipient": "security@cowbellcyber.com", "payload_hash": "17c175b4f54682b3", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:56:32Z", "target": "example.com", "channel": "cowbell", "recipient": "security@cowbellcyber.com", "payload_hash": "b6064c5396e797a0", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:56:33Z", "target": "europa.eu", "channel": "cowbell", "recipient": "security@cowbellcyber.com", "payload_hash": "8ecd5a08852ff36f", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:56:34Z", "target": "california.gov", "channel": "cowbell", "recipient": "security@cowbellcyber.com", "payload_hash": "b09fbd65ea9755f1", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:56:35Z", "target": "archive.org", "channel": "cowbell", "recipient": "security@cowbellcyber.com", "payload_hash": "97036a972f1de4f8", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:56:36Z", "target": "ietf.org", "channel": "cowbell", "recipient": "security@cowbellcyber.com", "payload_hash": "52779e2c38e92cf8", "status": "payload_ready_for_mta", "mode": "dry_run"}

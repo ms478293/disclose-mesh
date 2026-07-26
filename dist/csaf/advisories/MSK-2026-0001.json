@@ -1,0 +1,129 @@
+{
+  "document": {
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.1",
+    "title": "Reflected XSS in /search query parameter on example.com",
+    "lang": "en",
+    "publisher": {
+      "category": "user",
+      "name": "MSK Security Research",
+      "namespace": "https://saviourr.org",
+      "contact_details": "https://saviourr.org/.well-known/security.txt"
+    },
+    "tracking": {
+      "id": "MSK-2026-0001",
+      "version": "1",
+      "status": "final",
+      "initial_release_date": "2026-05-01T00:00:00Z",
+      "current_release_date": "2026-05-01T07:37:25Z",
+      "generator": {
+        "engine": {
+          "name": "DISCLOSE-MESH build_advisory.py",
+          "version": "1.0"
+        },
+        "date": "2026-05-01T07:37:25Z"
+      },
+      "revision_history": [
+        {
+          "number": "1",
+          "date": "2026-05-01T00:00:00Z",
+          "summary": "Initial release."
+        }
+      ]
+    },
+    "distribution": {
+      "tlp": {
+        "label": "WHITE"
+      },
+      "text": "Public coordinated disclosure under DISCLOSE-MESH UAM-1."
+    },
+    "references": [
+      {
+        "category": "self",
+        "summary": "Canonical advisory URL",
+        "url": "https://saviourr.org/.well-known/csaf/advisories/MSK-2026-0001.json"
+      },
+      {
+        "category": "external",
+        "summary": "UAM-1 manifest",
+        "url": "https://saviourr.org/uam-1.json"
+      }
+    ]
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "category": "vendor",
+        "name": "example.com",
+        "branches": [
+          {
+            "category": "product_name",
+            "name": "example.com",
+            "product": {
+              "name": "example.com",
+              "product_id": "PROD-MSK-2026-0001"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "title": "Reflected XSS in /search query parameter on example.com",
+      "cve": "",
+      "ids": [
+        {
+          "system_name": "DISCLOSE-MESH",
+          "text": "MSK-2026-0001"
+        }
+      ],
+      "notes": [
+        {
+          "category": "summary",
+          "title": "Summary",
+          "text": "Reflected XSS in /search query parameter on example.com"
+        },
+        {
+          "category": "description",
+          "title": "Details",
+          "text": "The search endpoint at https://example.com/search reflects the unescaped 'q' parameter into the HTML response body, allowing arbitrary script execution in the victim's browser context."
+        }
+      ],
+      "cwe": {
+        "id": "CWE-79",
+        "name": "CWE-79"
+      },
+      "scores": [
+        {
+          "products": [
+            "PROD-MSK-2026-0001"
+          ],
+          "cvss_v3": {
+            "version": "3.1",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+            "baseScore": 7.5,
+            "baseSeverity": "HIGH"
+          }
+        }
+      ],
+      "product_status": {
+        "known_affected": [
+          "PROD-MSK-2026-0001"
+        ]
+      },
+      "references": [
+        {
+          "category": "self",
+          "summary": "Advisory",
+          "url": "https://saviourr.org/advisories/MSK-2026-0001"
+        },
+        {
+          "category": "external",
+          "summary": "Coordinated disclosure token",
+          "url": "https://saviourr.org/r/0123456789abcdef0123456789abcdef"
+        }
+      ]
+    }
+  ]
+}

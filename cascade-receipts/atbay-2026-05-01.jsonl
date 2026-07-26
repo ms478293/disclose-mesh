@@ -1,0 +1,10 @@
+{"ts": "2026-05-01T07:40:21Z", "target": "acme.example.com", "channel": "atbay", "recipient": "security@at-bay.com", "payload_hash": "046bdae6c1398346", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "banque.fr", "channel": "atbay", "recipient": "security@at-bay.com", "payload_hash": "538c72a83b870f12", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "openbankingco.uk", "channel": "atbay", "recipient": "security@at-bay.com", "payload_hash": "19ba82b5d046fedc", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "agencia.es", "channel": "atbay", "recipient": "security@at-bay.com", "payload_hash": "42480163fe09b649", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "shop.us", "channel": "atbay", "recipient": "security@at-bay.com", "payload_hash": "0ec846bd80130c61", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:56:26Z", "target": "example.com", "channel": "atbay", "recipient": "security@at-bay.com", "payload_hash": "697e1e34ebbd709c", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:56:27Z", "target": "europa.eu", "channel": "atbay", "recipient": "security@at-bay.com", "payload_hash": "dc9b02e58af704e7", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:56:28Z", "target": "california.gov", "channel": "atbay", "recipient": "security@at-bay.com", "payload_hash": "ab40a6473b461305", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:56:29Z", "target": "archive.org", "channel": "atbay", "recipient": "security@at-bay.com", "payload_hash": "4ad6f9c1e489d93e", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:56:30Z", "target": "ietf.org", "channel": "atbay", "recipient": "security@at-bay.com", "payload_hash": "c3db4f3a1e7bfa76", "status": "payload_ready_for_mta", "mode": "dry_run"}

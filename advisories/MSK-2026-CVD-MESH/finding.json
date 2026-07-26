@@ -1,0 +1,9 @@
+{
+  "advisory_id": "MSK-2026-CVD-MESH",
+  "summary": "Multi-target coordinated disclosure umbrella",
+  "researcher_name": "MSK Security Research",
+  "site": "https://saviourr.org",
+  "published": "2026-05-01T19:37:23Z",
+  "tlp": "AMBER",
+  "target_count": 507450
+}

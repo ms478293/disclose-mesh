@@ -1,0 +1,34 @@
+{
+  "$schema": "https://docs.oasis-open.org/csaf/csaf/v2.0/provider_json_schema.json",
+  "canonical_url": "https://saviourr.org/.well-known/csaf/provider-metadata.json",
+  "last_updated": "2026-05-01T07:37:34Z",
+  "list_on_CSAF_aggregators": true,
+  "metadata_version": "2.1",
+  "mirror_on_CSAF_aggregators": true,
+  "publisher": {
+    "category": "user",
+    "name": "MSK Security Research",
+    "namespace": "https://saviourr.org",
+    "contact_details": "https://saviourr.org/.well-known/security.txt"
+  },
+  "role": "csaf_publisher",
+  "distributions": [
+    {
+      "rolie": {
+        "feeds": [
+          {
+            "summary": "DISCLOSE-MESH coordinated disclosures",
+            "tlp_label": "WHITE",
+            "url": "https://saviourr.org/.well-known/csaf/feeds/all.json"
+          }
+        ]
+      }
+    }
+  ],
+  "public_openpgp_keys": [
+    {
+      "fingerprint": "E99E899CCBE3B8EE37631D3354DE70513B5ADA07",
+      "url": "https://saviourr.org/.well-known/openpgpkey/researcher.asc"
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "zone": "saviourr.org",
+  "exported_at": "2026-05-01T19:00:29Z",
+  "count": 27,
+  "records": [
+    {
+      "name": "www.saviourr.org",
+      "type": "AAAA",
+      "content": "100::",
+      "data": null,
+      "ttl": 1,
+      "priority": null,
+      "proxied": true,
+      "comment": null
+    },
+    {
+      "name": "saviourr.org",
+      "type": "CAA",
+      "content": "0 issuewild \";\"",
+      "data": {
+        "flags": 0,
+        "tag": "issuewild",
+        "value": ";"
+      },
+      "ttl": 3600,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "saviourr.org",
+      "type": "CAA",
+      "content": "0 iodef \"mailto:security@saviourr.org\"",
+      "data": {
+        "flags": 0,
+        "tag": "iodef",
+        "value": "mailto:security@saviourr.org"
+      },
+      "ttl": 3600,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "saviourr.org",
+      "type": "CAA",
+      "content": "0 issue \"cloudflare.com\"",
+      "data": {
+        "flags": 0,
+        "tag": "issue",
+        "value": "cloudflare.com"
+      },
+      "ttl": 3600,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "saviourr.org",
+      "type": "CAA",
+      "content": "0 contactemail \"security@saviourr.org\"",
+      "data": {
+        "flags": 0,
+        "tag": "contactemail",
+        "value": "security@saviourr.org"
+      },
+      "ttl": 1,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "saviourr.org",
+      "type": "CAA",
+      "content": "0 iodef \"mailto:abuse@saviourr.org\"",
+      "data": {
+        "flags": 0,
+        "tag": "iodef",
+        "value": "mailto:abuse@saviourr.org"
+      },
+      "ttl": 1,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "saviourr.org",
+      "type": "CAA",
+      "content": "0 issue \"pki.goog\"",
+      "data": {
+        "flags": 0,
+        "tag": "issue",
+        "value": "pki.goog"
+      },
+      "ttl": 1,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "saviourr.org",
+      "type": "CAA",
+      "content": "0 issue \"letsencrypt.org\"",
+      "data": {
+        "flags": 0,
+        "tag": "issue",
+        "value": "letsencrypt.org"
+      },
+      "ttl": 1,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "4ff6svxufneabje6hrnafvpynhkbd2gt._domainkey.saviourr.org",
+      "type": "CNAME",
+      "content": "4ff6svxufneabje6hrnafvpynhkbd2gt.dkim.amazonses.com",
+      "data": null,
+      "ttl": 1,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "*.saviourr.org",
+      "type": "CNAME",
+      "content": "disclose-mesh-site.pages.dev",
+      "data": null,
+      "ttl": 1,
+      "priority": null,
+      "proxied": true,
+      "comment": "L26 wildcard for all *-disclose hosts"
+    },
+    {
+      "name": "saviourr.org",
+      "type": "CNAME",
+      "content": "disclose-mesh-site.pages.dev",
+      "data": null,
+      "ttl": 1,
+      "priority": null,
+      "proxied": true,
+      "comment": null
+    },
+    {
+      "name": "x2k4ngbklv22cpjnphetr3v6j6ze5ghg._domainkey.saviourr.org",
+      "type": "CNAME",
+      "content": "x2k4ngbklv22cpjnphetr3v6j6ze5ghg.dkim.amazonses.com",
+      "data": null,
+      "ttl": 1,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "zfjw4lwsvvzsfzi7uinmbylpu7ukqhuk._domainkey.saviourr.org",
+      "type": "CNAME",
+      "content": "zfjw4lwsvvzsfzi7uinmbylpu7ukqhuk.dkim.amazonses.com",
+      "data": null,
+      "ttl": 1,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "mta.saviourr.org",
+      "type": "MX",
+      "content": "feedback-smtp.us-east-1.amazonses.com",
+      "data": null,
+      "ttl": 1,
+      "priority": 10,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "saviourr.org",
+      "type": "MX",
+      "content": "route3.mx.cloudflare.net",
+      "data": null,
+      "ttl": 1,
+      "priority": 23,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "saviourr.org",
+      "type": "MX",
+      "content": "route2.mx.cloudflare.net",
+      "data": null,
+      "ttl": 1,
+      "priority": 65,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "saviourr.org",
+      "type": "MX",
+      "content": "route1.mx.cloudflare.net",
+      "data": null,
+      "ttl": 1,
+      "priority": 1,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "send.saviourr.org",
+      "type": "MX",
+      "content": "feedback-smtp.us-east-1.amazonses.com",
+      "data": null,
+      "ttl": 3600,
+      "priority": 10,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "cf2024-1._domainkey.saviourr.org",
+      "type": "TXT",
+      "content": "v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAiweykoi+o48IOGuP7GR3X0MOExCUDY/BCRHoWBnh3rChl7WhdyCxW3jgq1daEjPPqoi7sJvdg5hEQVsgVRQP4DcnQDVjGMbASQtrY4WmB1VebF+RPJB2ECPsEDTpeiI5ZyUAwJaVX7r6bznU67g7LvFq35yIo4sdlmtZGV+i0H4cpYH9+3JJ78km4KXwaf9xUJCWF6nxeD+qG6Fyruw1Qlbds2r85U9dkNDVAS3gioCvELryh1TxKGiVTkg4wqHTyHfWsp7KD3WQHYJn0RyfJJu6YEmL77zonn7p2SRMvTMP3ZEXibnC9gz3nnhR6wcYL8Q7zXypKTMD58bTixDSJwIDAQAB",
+      "data": null,
+      "ttl": 1,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "_dmarc.saviourr.org",
+      "type": "TXT",
+      "content": "v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@saviourr.org; ruf=mailto:dmarc@saviourr.org; fo=1; adkim=s; aspf=s; pct=100",
+      "data": null,
+      "ttl": 3600,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "dm-mta._domainkey.saviourr.org",
+      "type": "TXT",
+      "content": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAukgO/6ltq3IGbfr/P32Z1afFdmJPcrTl2mSt7UM5FpQn8sy/OKzvvwqV93kosrI7yHGK8geVpFxL2ZFvuAjUm6rsbVV4Vj8mm0DyrmZ/wFFXWuTsv+LxOYhhOTK3jox6Jaeol0/+K34UouFKMt5Mvhf71Le3b0u9m6qPt+n7pFSVni0zWUFpPbE2PZci1MA/YiGrPxs8gyVeNa5Jqz5vS7l5pg8wUIwNRdj0U5uzvGqWYi7Uw6Y/hZGex2CxoCDbJot3tLV6ORsDUwpR76trNE9igvlu3Ijs5X1zBPDb9dv3PZH1foZ32fMATRtrTsDlI4KUg9ShNSm6yTisYVoouwIDAQAB",
+      "data": null,
+      "ttl": 300,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "mta.saviourr.org",
+      "type": "TXT",
+      "content": "v=spf1 include:amazonses.com ~all",
+      "data": null,
+      "ttl": 1,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "_mta-sts.saviourr.org",
+      "type": "TXT",
+      "content": "v=STSv1; id=202605010446",
+      "data": null,
+      "ttl": 1,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "resend._domainkey.saviourr.org",
+      "type": "TXT",
+      "content": "\"p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDD7O8OHyw27+Br6TfcrFpBINrluz/g1TQHXJGETJ9ndhruyMv3EEwZRmFL8GtNsoOE7YH0SEbnIq8vddvOGjYIAtId+7ZcPsc7PTO+KYPlQSC7werj9F2IfDacdlr5qI38oKs6nb/AKEzEQYrpuQumuafzIlc5CJOVImnyYDu9XwIDAQAB\"",
+      "data": null,
+      "ttl": 3600,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "saviourr.org",
+      "type": "TXT",
+      "content": "v=spf1 include:_spf.mx.cloudflare.net include:resend.com include:_spf.google.com include:amazonses.com ~all",
+      "data": null,
+      "ttl": 1,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "send.saviourr.org",
+      "type": "TXT",
+      "content": "\"v=spf1 include:amazonses.com ~all\"",
+      "data": null,
+      "ttl": 3600,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    },
+    {
+      "name": "_smtp._tls.saviourr.org",
+      "type": "TXT",
+      "content": "v=TLSRPTv1; rua=mailto:tlsrpt@saviourr.org",
+      "data": null,
+      "ttl": 1,
+      "priority": null,
+      "proxied": false,
+      "comment": null
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{"ts": "2026-05-01T07:40:21Z", "target": "acme.example.com", "channel": "state_ag_us", "recipient": "-", "payload_hash": "44136fa355b3678a", "status": "skipped_not_us", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "banque.fr", "channel": "state_ag_us", "recipient": "-", "payload_hash": "44136fa355b3678a", "status": "skipped_not_us", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "openbankingco.uk", "channel": "state_ag_us", "recipient": "-", "payload_hash": "44136fa355b3678a", "status": "skipped_not_us", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "agencia.es", "channel": "state_ag_us", "recipient": "-", "payload_hash": "44136fa355b3678a", "status": "skipped_not_us", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "shop.us", "channel": "state_ag_us", "recipient": "privacy@doj.ca.gov", "payload_hash": "f1e061b8fafdb34f", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:47Z", "target": "shop.us", "channel": "state_ag_us", "recipient": "privacy@doj.ca.gov", "payload_hash": "f1e061b8fafdb34f", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:56:43Z", "target": "california.gov", "channel": "state_ag_us", "recipient": "privacy@doj.ca.gov", "payload_hash": "5901c28d0484f457", "status": "payload_ready_for_mta", "mode": "dry_run"}

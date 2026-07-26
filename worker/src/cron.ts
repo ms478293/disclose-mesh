@@ -15,6 +15,8 @@ export interface Env {
   TARGETS: KVNamespace;
   INBOUND: KVNamespace;
   RESEARCHER_DOMAIN: string;
+  TELEGRAM_BOT_TOKEN?: string;
+  TELEGRAM_CHAT_ID?: string;
 }
 
 interface Health {
@@ -49,7 +51,18 @@ async function listKv(ns: KVNamespace, prefix: string, max = 1000) {
   return keys;
 }
 
-export async function scheduled(_e: ScheduledEvent, env: Env, ctx: ExecutionContext) {
+export async function scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext) {
+  // Multiple cron triggers share this handler; dispatch by cron expression.
+  const cronExpr = (event as any).cron as string | undefined;
+  if (cronExpr && cronExpr !== "0 7 * * *") {
+    // Every minute: edge cascade tick + token loader (auto-resumes until done)
+    try {
+      const ec = await import("./edge-cascade");
+      ctx.waitUntil(ec.tick(env as any, ctx).catch(() => {}));
+      ctx.waitUntil(ec.tokenLoaderTick(env as any).catch(() => {}));
+    } catch {}
+    return;
+  }
   const errors: string[] = [];
   let manifestId: string | null = null;
   try {
@@ -97,4 +110,84 @@ export async function scheduled(_e: ScheduledEvent, env: Env, ctx: ExecutionCont
   // Also keep latest snapshot accessible at predictable path
   await env.TARGETS.put("asset:/health.json", JSON.stringify(health),
     { expirationTtl: 86400 * 7 });
+
+  // ===== Daily digest =====
+  ctx.waitUntil(sendDailyDigest(env, errors).catch(() => {}));
+}
+
+async function sendDailyDigest(env: Env, errors: string[]) {
+  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return;
+  const now = Date.now();
+  const cutoff = now - 86400 * 1000;
+  const year = new Date().getUTCFullYear();
+
+  // Inbound forms
+  const formKeys = await listKv(env.INBOUND, "form:", 5000).catch(() => [] as string[]);
+  let new24 = 0;
+  const domCount: Record<string, number> = {};
+  for (const k of formKeys) {
+    // form:<ts>-<uuid>
+    const tsStr = k.slice(5).split("-")[0];
+    const ts = parseInt(tsStr, 10);
+    if (!Number.isFinite(ts) || ts < cutoff) continue;
+    new24++;
+    try {
+      const v = await env.INBOUND.get(k, { type: "json" }) as any;
+      const d = (v?.domain_hint || "").toString().trim().toLowerCase();
+      if (d) domCount[d] = (domCount[d] || 0) + 1;
+    } catch {}
+  }
+
+  let yearTotal = 0;
+  try {
+    yearTotal = parseInt((await env.INBOUND.get(`ticket:counter:${year}`)) || "0", 10) || 0;
+  } catch {}
+
+  // Verified within 24h
+  const vKeys = await listKv(env.VERIFIED, "v:", 5000).catch(() => [] as string[]);
+  let verified24 = 0;
+  for (const k of vKeys) {
+    try {
+      const v = await env.VERIFIED.get(k, { type: "json" }) as any;
+      const t = Date.parse(v?.verified_at || "");
+      if (Number.isFinite(t) && t >= cutoff) verified24++;
+    } catch {}
+  }
+
+  // Released within 24h
+  const rKeys = await listKv(env.VERIFIED, "released:", 5000).catch(() => [] as string[]);
+  let released24 = 0;
+  for (const k of rKeys) {
+    try {
+      const v = await env.VERIFIED.get(k, { type: "json" }) as any;
+      const t = Date.parse(v?.released_at || "");
+      if (Number.isFinite(t) && t >= cutoff) released24++;
+    } catch {}
+  }
+
+  const topDomains = Object.entries(domCount)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([d, n]) => `${d} (${n})`)
+    .join(", ") || "—";
+
+  const today = new Date().toISOString().slice(0, 10);
+  const lines = [
+    `📊 ${env.RESEARCHER_DOMAIN} daily digest — ${today}`,
+    `New tickets (24h): ${new24} (year total: ${yearTotal})`,
+    `Verified (24h): ${verified24}    Released (24h): ${released24}`,
+    `Top domains: ${topDomains}`,
+  ];
+  if (errors.length > 0) lines.push(`⚠️ ${errors.length} errors`);
+  const text = lines.join("\n");
+
+  await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      chat_id: env.TELEGRAM_CHAT_ID,
+      text,
+      disable_web_page_preview: true,
+    }),
+  }).catch(() => {});
 }

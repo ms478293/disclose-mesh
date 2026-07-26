@@ -1,0 +1,10 @@
+{"ts": "2026-05-01T07:40:21Z", "target": "acme.example.com", "channel": "secureframe", "recipient": "trust@secureframe.com", "payload_hash": "96a25bac9f5f27a7", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "banque.fr", "channel": "secureframe", "recipient": "trust@secureframe.com", "payload_hash": "3287f1ea47aecd20", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "openbankingco.uk", "channel": "secureframe", "recipient": "trust@secureframe.com", "payload_hash": "b2e02af3ca3e3090", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "agencia.es", "channel": "secureframe", "recipient": "trust@secureframe.com", "payload_hash": "1734c4f266a685a6", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "shop.us", "channel": "secureframe", "recipient": "trust@secureframe.com", "payload_hash": "91c5957b373024c6", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:26Z", "target": "example.com", "channel": "secureframe", "recipient": "trust@secureframe.com", "payload_hash": "a8543a16fe1aca95", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:27Z", "target": "europa.eu", "channel": "secureframe", "recipient": "trust@secureframe.com", "payload_hash": "8556627e8df4f9ed", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:28Z", "target": "california.gov", "channel": "secureframe", "recipient": "trust@secureframe.com", "payload_hash": "ee3a33c9a2efc3ff", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:29Z", "target": "archive.org", "channel": "secureframe", "recipient": "trust@secureframe.com", "payload_hash": "396d65f726af0caf", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:30Z", "target": "ietf.org", "channel": "secureframe", "recipient": "trust@secureframe.com", "payload_hash": "b00fb40e5156c5ea", "status": "payload_ready_for_mta", "mode": "dry_run"}

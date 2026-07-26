@@ -1,0 +1,1 @@
+{"ok":true,"result":[{"command":"start","description":"Begin coordinated disclosure conversation"},{"command":"pgp","description":"Get researcher PGP key + fingerprint"},{"command":"verify","description":"How to verify researcher identity"},{"command":"site","description":"Open saviourr.org"}]}

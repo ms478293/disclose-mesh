@@ -1,0 +1,7 @@
+{"ts": "2026-05-01T07:40:21Z", "target": "acme.example.com", "channel": "cfpb", "recipient": "-", "payload_hash": "44136fa355b3678a", "status": "skipped_not_financial", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "banque.fr", "channel": "cfpb", "recipient": "info@cfpb.gov", "payload_hash": "0307c2dd9aa10693", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "openbankingco.uk", "channel": "cfpb", "recipient": "info@cfpb.gov", "payload_hash": "b121bf0e4193c3c7", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "agencia.es", "channel": "cfpb", "recipient": "-", "payload_hash": "44136fa355b3678a", "status": "skipped_not_financial", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "shop.us", "channel": "cfpb", "recipient": "-", "payload_hash": "44136fa355b3678a", "status": "skipped_not_financial", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:47Z", "target": "banque.fr", "channel": "cfpb", "recipient": "info@cfpb.gov", "payload_hash": "0307c2dd9aa10693", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:47Z", "target": "openbankingco.uk", "channel": "cfpb", "recipient": "info@cfpb.gov", "payload_hash": "b121bf0e4193c3c7", "status": "payload_ready_for_mta", "mode": "dry_run"}

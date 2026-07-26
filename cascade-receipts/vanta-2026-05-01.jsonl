@@ -1,0 +1,10 @@
+{"ts": "2026-05-01T07:40:21Z", "target": "acme.example.com", "channel": "vanta", "recipient": "trust@vanta.com", "payload_hash": "7e45d66ae776542f", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "banque.fr", "channel": "vanta", "recipient": "trust@vanta.com", "payload_hash": "94f9532f805bb0b3", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "openbankingco.uk", "channel": "vanta", "recipient": "trust@vanta.com", "payload_hash": "8f55c2a3984690b7", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "agencia.es", "channel": "vanta", "recipient": "trust@vanta.com", "payload_hash": "1bcd3bfb4e85915d", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:40:21Z", "target": "shop.us", "channel": "vanta", "recipient": "trust@vanta.com", "payload_hash": "a501ac97e8cee1c5", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:15Z", "target": "example.com", "channel": "vanta", "recipient": "trust@vanta.com", "payload_hash": "be9cf83f2c2c02da", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:16Z", "target": "europa.eu", "channel": "vanta", "recipient": "trust@vanta.com", "payload_hash": "ca0cc87d383697ef", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:17Z", "target": "california.gov", "channel": "vanta", "recipient": "trust@vanta.com", "payload_hash": "9c10613455188cf2", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:18Z", "target": "archive.org", "channel": "vanta", "recipient": "trust@vanta.com", "payload_hash": "83cd63acc5dbcdb1", "status": "payload_ready_for_mta", "mode": "dry_run"}
+{"ts": "2026-05-01T07:55:19Z", "target": "ietf.org", "channel": "vanta", "recipient": "trust@vanta.com", "payload_hash": "77a45d3cd20f352c", "status": "payload_ready_for_mta", "mode": "dry_run"}

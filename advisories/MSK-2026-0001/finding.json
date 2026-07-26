@@ -1,0 +1,17 @@
+{
+  "domain": "example.com",
+  "package": "example.com",
+  "ecosystem": "Web",
+  "summary": "Reflected XSS in /search query parameter on example.com",
+  "details": "The search endpoint at https://example.com/search reflects the unescaped 'q' parameter into the HTML response body, allowing arbitrary script execution in the victim's browser context.",
+  "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+  "cvss_score": 7.5,
+  "cwe": "CWE-79",
+  "discovered": "2026-04-15",
+  "published": "2026-05-01",
+  "token_url": "https://saviourr.org/r/0123456789abcdef0123456789abcdef",
+  "references": [
+    "https://saviourr.org/uam-1.json"
+  ],
+  "msk_id": "MSK-2026-0001"
+}

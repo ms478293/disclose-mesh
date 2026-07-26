@@ -1,0 +1,17 @@
+{
+  "domain": "httpbin.org",
+  "package": "httpbin.org",
+  "ecosystem": "Web",
+  "summary": "Missing X-Frame-Options header",
+  "details": "The application httpbin.org does not return an X-Frame-Options or frame-ancestors CSP directive on its main response, allowing the page to be embedded in a third-party iframe (clickjacking exposure).",
+  "cvss_v31_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+  "cvss_score": 4.3,
+  "cwe": "CWE-1021",
+  "discovered": "2026-04-15",
+  "published": "2026-05-01",
+  "token_url": "https://saviourr.org/r/TESTTOKEN",
+  "references": [
+    "https://saviourr.org/uam-1.json"
+  ],
+  "msk_id": "MSK-2026-0002"
+}

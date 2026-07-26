@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.6.0",
+  "id": "MSK-2026-0002",
+  "modified": "2026-05-01T07:54:34Z",
+  "published": "2026-05-01T00:00:00Z",
+  "summary": "Missing X-Frame-Options header",
+  "details": "The application httpbin.org does not return an X-Frame-Options or frame-ancestors CSP directive on its main response, allowing the page to be embedded in a third-party iframe (clickjacking exposure).",
+  "aliases": [],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Web",
+        "name": "httpbin.org"
+      },
+      "ranges": [
+        {
+          "type": "GIT",
+          "events": [
+            {
+              "introduced": "0"
+            }
+          ]
+        }
+      ],
+      "database_specific": {
+        "domain": "httpbin.org",
+        "advisory_url": "https://saviourr.org/advisories/MSK-2026-0002"
+      }
+    }
+  ],
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N"
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://saviourr.org/advisories/MSK-2026-0002"
+    },
+    {
+      "type": "REPORT",
+      "url": "https://saviourr.org/r/TESTTOKEN"
+    },
+    {
+      "type": "WEB",
+      "url": "https://saviourr.org/uam-1.json"
+    }
+  ],
+  "credits": [
+    {
+      "name": "MSK Security Research",
+      "type": "FINDER",
+      "contact": [
+        "https://saviourr.org/.well-known/security.txt"
+      ]
+    }
+  ],
+  "database_specific": {
+    "advisory_url": "https://saviourr.org/advisories/MSK-2026-0002",
+    "cwe_ids": [
+      "CWE-1021"
+    ],
+    "severity": "MODERATE",
+    "publisher_pgp_fpr": "E99E899CCBE3B8EE37631D3354DE70513B5ADA07"
+  }
+}

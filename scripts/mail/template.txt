@@ -1,0 +1,64 @@
+Subject: [DISCLOSE-MESH] Coordinated security disclosure — action requested ({severity_tier})
+
+To: Security Team at {domain}
+
+A coordinated vulnerability disclosure concerning your infrastructure has been
+prepared by independent researcher MSK. This message contains no exploit
+specifics; the substantive payload is gated behind a two-stage proof-of-control
+release.
+
+  Nature of finding (high-level):  {severity_tier} — {nature_oneline}
+  Affected scope:                  one or more assets associated with {domain}
+  Embargo SLA:                     72 hours from this notification
+
+==============================================================================
+ACTION REQUIRED
+==============================================================================
+
+1. Open the per-domain release URL below. Anyone with this URL learns nothing
+   except that we believe {domain} is affected:
+
+   {token_url}
+
+2. Two-stage release gate (both must complete before details are revealed):
+
+     STAGE 1  Publish the following DNS TXT record under {domain}:
+
+                _disclose-mesh.{domain}.  TXT  "{challenge}"
+
+              This proves you control the zone. The page at the URL above
+              auto-detects propagation and unlocks Stage 2.
+
+     STAGE 2  Reply to this email from a senior security contact
+              (security@, CISO, head of infosec, etc.) confirming receipt.
+              We then manually release the encrypted advisory blob plus
+              decryption instructions.
+
+==============================================================================
+INTEGRITY MATERIAL
+==============================================================================
+
+  Researcher PGP fingerprint:  {pgp_fpr}
+  Public manifest (signed):    {manifest_url}
+  security.txt (canonical):    {security_txt_url}
+
+The manifest is OpenTimestamps-anchored and lists every active disclosure
+token, so you may independently verify this notification is part of the
+coordinated batch and not a phishing attempt.
+
+==============================================================================
+LEGAL / GOOD-FAITH
+==============================================================================
+
+This research is conducted under good-faith vulnerability-disclosure norms
+(ISO/IEC 29147, CISA CVD). No exploitation, no data exfiltration, no lateral
+movement. We are giving you 72 hours of exclusive heads-up before any
+broader notification (advisory feeds, bug-bounty intake, regulator notice
+where applicable).
+
+If this is not relevant, no action needed. We will not contact again unless
+asked.
+
+—
+MSK
+{from_addr}

@@ -14,3 +14,12 @@ private/
 node_modules/
 .DS_Store
 *.asc
+
+# Large generated data artifacts — exceed GitHub's 100MB limit, keep local only
+advisories/MSK-2026-CVD-MESH/csaf.json
+advisories/MSK-2026-CVD-MESH/osv.json
+cascade-receipts/wave1/log_injector.jsonl
+inputs/targets_with_tokens.jsonl
+
+# holds a live Resend API key inline — keep local
+worker/wrangler.toml
